@@ -1,66 +1,758 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff7f5">
-<title>나의 꿈이야기</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9fb">
+<title>나의 꿈이야기 | 진로 전자책 전시관</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <style>
-:root{--ink:#393747;--muted:#777487;--pink:#e58da5;--line:#f0e8e8;--shadow:0 12px 35px rgba(88,65,80,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdfc;color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.6}a{color:inherit}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-.hero{padding:60px 0 48px;text-align:center;background:linear-gradient(130deg,#fff0f3,#fff9f0 55%,#f0f2ff);position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.55}.hero:before{width:240px;height:240px;background:#f8dce5;right:-80px;top:-110px}.hero:after{width:170px;height:170px;background:#dff0e7;left:-65px;bottom:-90px}.hero .wrap{position:relative;z-index:1}
-.eyebrow,.pill{display:inline-block;border-radius:99px;padding:6px 13px;background:#fff0f3;color:#b65f7a;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.2;letter-spacing:-.055em;margin:18px 0 10px}.subtitle{color:#706b7b;margin:0;font-size:clamp(1rem,2vw,1.18rem)}.hero-tags{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}.hero-tags span{background:#ffffffc9;border:1px solid white;border-radius:12px;padding:8px 12px;font-size:.86rem;color:#716b7b}
-nav{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;white-space:nowrap}.brand b{color:var(--pink)}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{text-decoration:none;padding:8px 12px;border-radius:10px;color:#696476;font-size:.9rem;font-weight:700}.links a:hover{background:#fff0f3}
-main{padding:38px 0 70px}section{scroll-margin-top:82px;margin-bottom:44px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.head h2{font-size:1.65rem;letter-spacing:-.04em;margin:7px 0 0}.head p{color:var(--muted);font-size:.92rem;margin:3px 0 0}
-.toolbar{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:9px;margin-bottom:17px}.field{width:100%;border:1px solid #e9e3e7;border-radius:12px;padding:11px 13px;background:white;color:var(--ink);outline:none}.field:focus{border-color:#e59caf;box-shadow:0 0 0 3px #fce9ee}.btn{display:inline-flex;justify-content:center;align-items:center;padding:11px 16px;border:0;border-radius:12px;background:#f7e4e9;color:#9e536b;font-weight:800;text-decoration:none;cursor:pointer}.btn.primary{background:#dc829a;color:white}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.photo-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 25px rgba(88,65,80,.06);cursor:pointer;transition:transform .18s,box-shadow .18s}.photo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.photo{height:190px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#ffe8ed,#f2edff);font-size:3.1rem}.photo-card:nth-child(4n+2) .photo{background:linear-gradient(135deg,#e5f4ed,#fdf4df)}.photo-card:nth-child(4n+3) .photo{background:linear-gradient(135deg,#e9efff,#fce8f0)}.photo-card:nth-child(4n) .photo{background:linear-gradient(135deg,#fff0db,#f7e9ff)}.photo:after{content:"";position:absolute;inset:12px;border:1px solid #ffffffa8;border-radius:12px;pointer-events:none}.photo-body{padding:14px 15px 16px}.meta{font-size:.77rem;color:#a16b7d;font-weight:800}.photo-body h3{font-size:1.03rem;margin:5px 0}.photo-body p{font-size:.84rem;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.open-hint{margin-top:12px;color:#b76580;font-weight:800;font-size:.82rem}.empty{grid-column:1/-1;text-align:center;padding:42px 14px;background:#faf9fb;border-radius:16px;color:var(--muted)}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 25px;border-radius:21px;background:linear-gradient(110deg,#fff0f3,#f4f0ff)}.cta h3{margin:0 0 5px}.cta p{margin:0;color:#777184;font-size:.9rem}
-footer{background:#393747;color:white;text-align:center;padding:27px 0;font-size:.85rem}footer span{color:#f5b5c4}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.nav{align-items:flex-start;flex-direction:column;padding:11px 0}.links a{padding:6px 8px}.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:150px}.toolbar{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.cta{align-items:flex-start;flex-direction:column}}
-@media(max-width:390px){.gallery{grid-template-columns:1fr}.photo{height:190px}}
+:root{
+  --bg:#f7f9fb;
+  --surface:#ffffff;
+  --ink:#182633;
+  --muted:#6e7f8f;
+  --line:#e4ecf2;
+  --navy:#16384c;
+  --accent:#72b043;
+  --highlight:#e3f3c7;
+  --rose:#e05275;
+  --rose-soft:#fff0f4;
+  --shadow:0 10px 28px rgba(22,56,76,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+
+.wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}
+
+/* 슬림 상단 네비게이션 */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  height:54px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:.95rem}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:.78rem;letter-spacing:-.03em;
+}
+.brand strong{font-weight:800;color:var(--navy)}
+.brand .sep{color:#cbd5df}
+.brand span{color:var(--muted);font-size:.84rem;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.reg-btn{
+  padding:7px 13px;border-radius:8px;
+  background:var(--navy);color:#fff;
+  font-size:.82rem;font-weight:700;transition:opacity .15s;
+}
+.reg-btn:hover{opacity:.9}
+
+/* 컴팩트 히어로 영역 */
+.hero{padding:26px 0 18px}
+.hero-row{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.eyebrow{font-size:.82rem;font-weight:800;color:#4a6073;margin:0 0 4px}
+.hero h1{
+  margin:0;
+  font-size:clamp(1.75rem,3.4vw,2.35rem);
+  font-weight:900;letter-spacing:-.04em;line-height:1.2;
+  display:flex;align-items:center;gap:8px;
+}
+.hl{position:relative;display:inline-block;z-index:1}
+.hl::after{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:11px;
+  background:var(--highlight);z-index:-1;border-radius:3px;
+}
+.hero-arrow{color:var(--accent);font-weight:700;font-size:1.55rem}
+.subtitle{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+
+.stats{display:flex;align-items:center;gap:20px}
+.stat-item{padding-left:20px;border-left:1px solid var(--line)}
+.stat-item:first-child{border-left:0;padding-left:0}
+.stat-item strong{display:block;font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.1}
+.stat-item span{font-size:.76rem;color:var(--muted);font-weight:600}
+
+/* 통합 필터 패널 */
+.filter-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 18px 18px;
+  box-shadow:0 4px 16px rgba(22,56,76,.03);
+  margin-bottom:24px;
+}
+.filter-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #eef3f7;
+}
+.tabs{display:flex;gap:20px}
+.tab-btn{
+  background:none;border:0;padding:6px 2px;cursor:pointer;
+  font-size:.92rem;font-weight:700;color:var(--muted);
+  position:relative;transition:color .15s;
+}
+.tab-btn.active{color:var(--navy);font-weight:800}
+.tab-btn.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-13px;height:2.5px;
+  background:var(--navy);border-radius:2px;
+}
+.search-box{position:relative;width:min(280px,100%)}
+.search-box svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:#8fa0b0;pointer-events:none;
+}
+.search-input{
+  width:100%;padding:8px 12px 8px 33px;
+  border:1px solid var(--line);border-radius:9px;
+  background:#fafcfd;font-size:.84rem;color:var(--ink);outline:none;transition:border-color .15s;
+}
+.search-input:focus{border-color:var(--navy);background:#fff}
+
+/* 26개 진로 테마 버튼 그리드 */
+.chip-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;
+}
+.chip-btn{
+  padding:9px 8px;border-radius:8px;
+  border:1px solid var(--line);background:#f9fbfd;
+  color:#3c5062;font-size:.8rem;font-weight:700;
+  cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:all .14s;
+}
+.chip-btn:hover{border-color:#bfd0de;background:#f1f6fa}
+.chip-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.best-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 14px;border-radius:10px;
+  background:#f6f9fc;border:1px solid #e5eef5;
+  font-size:.84rem;color:#3d5366;font-weight:600;
+}
+.best-banner b{color:var(--rose)}
+
+/* 갤러리 상단 바 */
+.list-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;
+}
+.list-title{display:flex;align-items:baseline;gap:8px}
+.list-title h2{margin:0;font-size:1.05rem;font-weight:800}
+.list-title span{font-size:.84rem;color:var(--muted);font-weight:600}
+.reset-link{
+  border:0;background:#eef3f7;color:#4a6073;
+  padding:4px 10px;border-radius:6px;font-size:.76rem;font-weight:700;cursor:pointer;
+}
+.list-motto{font-size:.8rem;color:var(--muted)}
+
+/* 포토갤러리 카드 그리드 (모든 카드 높이 384px 고정) */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  padding-bottom:48px;
+}
+.book-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+  height:384px;
+  display:flex;flex-direction:column;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  content-visibility:auto;
+  contain-intrinsic-size:0 384px;
+}
+.book-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#cddbe7;
+}
+
+/* 카드 상단 북커버 (높이 186px 고정) */
+.book-cover{
+  border-radius:10px;
+  padding:16px 15px 12px;
+  height:186px;
+  flex:0 0 186px;
+  color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:#1d4b5f;
+  position:relative;
+  overflow:hidden;
+}
+.book-card[data-tone="0"] .book-cover{background:#1d4b5f}
+.book-card[data-tone="1"] .book-cover{background:#173b54}
+.book-card[data-tone="2"] .book-cover{background:#4c6135}
+.book-card[data-tone="3"] .book-cover{background:#2c4365}
+.book-card[data-tone="4"] .book-cover{background:#3e4c5e}
+
+.cover-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.cover-eyebrow{
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  color:rgba(255,255,255,.76);
+}
+.rank-badge{
+  padding:2px 8px;border-radius:999px;
+  background:rgba(255,215,102,.95);color:#1d2b38;
+  font-size:.66rem;font-weight:900;letter-spacing:.02em;
+}
+.cover-title{
+  margin:0;font-size:1.08rem;font-weight:800;line-height:1.34;
+  letter-spacing:-.02em;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cover-foot{
+  padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.74rem;font-weight:600;color:rgba(255,255,255,.88);
+}
+.cover-foot span:first-child{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:75%;
+}
+.cover-year{font-weight:800}
+
+/* 카드 하단 바디 */
+.card-body{
+  padding:12px 2px 0;
+  display:flex;flex-direction:column;
+  flex:1;min-height:0;
+}
+.meta-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-bottom:7px;height:22px;
+}
+.theme-badge{
+  padding:3px 8px;border-radius:5px;
+  background:#edf2f6;color:#566d80;
+  font-size:.71rem;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-title{
+  margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--ink);
+  height:22px;line-height:22px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.author-line{
+  font-size:.79rem;margin-bottom:3px;color:var(--ink);
+  height:20px;line-height:20px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.author-line strong{font-weight:800}
+.author-line span{color:var(--muted);margin-left:4px;font-weight:500}
+.desc-line{
+  margin:0;font-size:.77rem;color:var(--muted);
+  height:20px;line-height:20px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 하단 액션 영역: 전자책 보기 + 좋아요 버튼 */
+.card-actions{
+  margin-top:auto;
+  display:flex;align-items:center;gap:7px;
+  height:36px;
+}
+.view-btn{
+  flex:1;height:100%;padding:0 12px;
+  border-radius:8px;border:1px solid #e1eaf0;
+  background:#f5f8fa;color:var(--navy);
+  font-size:.78rem;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .15s,border-color .15s;
+}
+.book-card:hover .view-btn{background:#eaf1f6;border-color:#cbd9e6}
+
+.like-btn{
+  height:100%;padding:0 11px;min-width:58px;
+  border-radius:8px;border:1px solid #e6ecf2;
+  background:#ffffff;color:#5d7082;
+  font-size:.78rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;transition:all .15s;flex:none;
+}
+.like-btn:hover{border-color:#f2b6c6;background:#fff7f9;color:var(--rose)}
+.like-btn.liked{
+  border-color:#f4bac9;background:var(--rose-soft);color:var(--rose);
+}
+.like-icon{font-size:.86rem;line-height:1}
+
+/* 스켈레톤 로딩 UI */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.skeleton-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;
+  height:384px;display:flex;flex-direction:column;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+.sk-box{height:186px;border-radius:10px;background:#e8eef3;margin-bottom:12px;flex:none}
+.sk-line{height:12px;border-radius:6px;background:#e8eef3;margin-bottom:9px}
+.sk-line.w40{width:40%}.sk-line.w80{width:80%}.sk-line.w60{width:60%}
+.sk-btn{height:36px;border-radius:8px;background:#eff4f8;margin-top:auto}
+
+.empty{
+  grid-column:1/-1;text-align:center;padding:54px 16px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:.92rem;
+}
+
+/* 하단 배너 & 푸터 */
+.cta{
+  margin-bottom:44px;padding:20px 24px;border-radius:16px;
+  background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.cta h3{margin:0 0 3px;font-size:1rem;font-weight:800}
+.cta p{margin:0;font-size:.85rem;color:var(--muted)}
+
+footer{
+  border-top:1px solid var(--line);background:#fff;
+  padding:22px 0;text-align:center;color:var(--muted);font-size:.8rem;
+}
+
+@media(max-width:980px){
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chip-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .list-motto{display:none}
+  .hero{padding:20px 0 14px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .chip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .search-box{width:100%}
+}
+@media(max-width:440px){
+  .gallery{grid-template-columns:1fr}
+  .chip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<span class="eyebrow">OUR DREAMS · OUR STORIES</span>
-<h1>나의 꿈이야기</h1>
-<p class="subtitle">서로 다른 꿈, 함께 펼치는 우리들의 꿈 이야기를 만나 보세요.</p>
-<div class="hero-tags"><span>🌱 나를 알아가는 시간</span><span>📷 친구들의 꿈을 만나는 공간</span><span>✨ 함께 성장하는 우리</span></div>
-</div></header>
-<nav><div class="wrap nav"><div class="brand">나의 <b>꿈이야기</b></div><div class="links"><a href="#gallery">포토갤러리</a><a href="register.html">작품 등록</a></div></div></nav>
+
+<nav class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">꿈</span>
+      <strong>나의 꿈이야기</strong>
+      <span class="sep">|</span>
+      <span>진로 전자책 전시관</span>
+    </a>
+    <div class="topbar-right">
+      <a class="reg-btn" href="register.html">작품 등록 ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-row">
+    <div>
+      <p class="eyebrow">나의 꿈이야기</p>
+      <h1>나의 미래를 <span class="hl">펼치다</span> <span class="hero-arrow">↗</span></h1>
+      <p class="subtitle">서로 다른 꿈, 함께 펼치는 가능성. 우리들의 진로 이야기를 만나 보세요.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <strong id="statThemes">-</strong>
+        <span>개의 진로분야</span>
+      </div>
+      <div class="stat-item">
+        <strong id="statBooks">-</strong>
+        <span>개의 이야기</span>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main class="wrap">
-<section id="gallery">
-<div class="head"><div><span class="pill">DREAM PHOTO GALLERY</span><h2>우리들의 꿈 포토갤러리</h2><p>작품 사진을 클릭하면 해당 전자책을 펼쳐 볼 수 있어요.</p></div></div>
-<div class="toolbar">
-<input class="field" id="searchInput" type="search" placeholder="작품 제목 또는 소개 검색">
-<select class="field" id="gradeFilter"><option value="">전체 학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
-<select class="field" id="themeFilter"><option value="">전체 진로 분야</option></select>
-<button class="btn" id="clearBtn">필터 초기화</button>
-</div>
-<div class="gallery" id="galleryGrid"><div class="empty">작품을 불러오는 중입니다…</div></div>
-</section>
-<section><div class="cta"><div><span class="pill">SHARE YOUR DREAM</span><h3>나의 꿈 이야기를 함께 나눠요!</h3><p>나만의 전자책을 만들었다면 작품 등록 페이지에서 소개해 주세요.</p></div><a class="btn primary" href="register.html">작품 등록하러 가기 ↗</a></div></section>
+  <section class="filter-panel" aria-label="작품 필터">
+    <div class="filter-head">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabTheme" onclick="switchTab('theme')">진로 테마관</button>
+        <button type="button" class="tab-btn" id="tabBest" onclick="switchTab('best')">베스트 작품관</button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="학생 이름, 제목, 진로 분야 검색">
+      </div>
+    </div>
+
+    <div class="chip-grid" id="chipContainer"></div>
+    <div class="best-banner" id="bestBanner" style="display:none">
+      <span><b>♥ 좋아요</b>를 많이 받은 순서대로 전시되는 베스트 작품관입니다. 마음에 드는 작품에 하트를 눌러 응원해 주세요!</span>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="list-bar">
+      <div class="list-title">
+        <h2 id="listHeading">전체 작품</h2>
+        <span id="listCount">0권</span>
+        <button type="button" class="reset-link" id="clearBtn" style="display:none">필터 초기화 ✕</button>
+      </div>
+      <span class="list-motto">각자의 속도로, 저마다의 꿈으로</span>
+    </div>
+
+    <div class="gallery" id="galleryGrid">
+      <div class="skeleton-card"><div class="sk-box"></div><div class="sk-line w40"></div><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk-box"></div><div class="sk-line w40"></div><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk-box"></div><div class="sk-line w40"></div><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk-box"></div><div class="sk-line w40"></div><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-btn"></div></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h3>나의 꿈 이야기를 함께 나눠요!</h3>
+      <p>나만의 전자책을 완성했다면 작품 등록 페이지에서 전시회에 출품해 보세요.</p>
+    </div>
+    <a class="reg-btn" href="register.html">작품 등록하러 가기 ↗</a>
+  </section>
 </main>
-<footer><div class="wrap">서로 다른 꿈, 함께 펼치는 우리들의 이야기 <span>♥</span><br>나의 꿈이야기</div></footer>
+
+<footer>
+  <div class="wrap">서로 다른 꿈, 함께 펼치는 우리들의 이야기 · <b>두부쌤과 함께하는 행복한 진로 여행스케치</b></div>
+</footer>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyCm6Bk-_kd2SKlDL_xcuBqEU7B-klcqjsEWz0CfurZp3e2LDCJApMVWLZ_7M7jJ51z/exec";
-const THEMES=[
-["인문","📖","언어·문학·역사·철학"],["사회과학","🌏","사회·심리·정치·경제"],["법·행정","⚖️","법률·공공·행정"],["교육","🎓","교사·교육·상담"],
-["자연과학","🔬","물리·화학·생명·지구과학"],["공학·기술","⚙️","기계·전기·건축·로봇"],["정보·컴퓨터","💻","소프트웨어·AI·데이터"],["의학","🩺","의료·의학 연구"],
-["보건","🩹","간호·보건·건강"],["농생명","🌾","농업·동물·식물·환경"],["생활과학","🍀","식품·의류·생활"],["음악","🎵","연주·작곡·음향"],
-["미술·디자인","🎨","회화·웹툰·패션·제품"],["체육·스포츠","⚽","운동·스포츠·건강"],["방송·콘텐츠","🎬","영상·미디어·엔터테인먼트"],["서비스·관광","✈️","여행·호텔·외식·항공"],
-["경영·금융","📈","창업·마케팅·회계"],["진로탐색 중","🌱","관심 분야를 찾아가는 중"]
+const CACHE_KEY = "dream_books_cache_v4";
+const LIKES_COUNT_KEY = "dream_likes_count_v1";
+const LIKED_SET_KEY = "dream_liked_user_v1";
+
+const THEMES = [
+  "AI/로봇", "IT/SW", "건설/건축", "게임", "과학/수학", "교육", "금융/경제", "기계/자동차",
+  "동물", "디자인", "미용/패션", "방송/영화", "법/수사", "사회복지", "스포츠", "여행",
+  "우주/항공", "음식", "음악", "의료/바이오", "인문/철학", "전기/전자", "화학/소재", "환경/생태",
+  "진로탐색 중"
 ];
-let books=[];
-const $=id=>document.getElementById(id);
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeURL(v){try{const u=new URL(v);return u.protocol==="https:"&&/heyzine\.com$/i.test(u.hostname.replace(/^www\./,""))?u.href:"#"}catch{return "#"}}
-function jsonp(params){return new Promise((resolve,reject)=>{if(!API_URL.startsWith("https://script.google.com/"))return reject(new Error("홈페이지 관리자가 Apps Script URL을 설정해야 합니다."));let cb="cb_"+Date.now()+"_"+Math.floor(Math.random()*10000),s=document.createElement("script"),timer=setTimeout(()=>{cleanup();reject(new Error("서버 응답 시간이 초과되었습니다."));},15000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove();}window[cb]=data=>{cleanup();resolve(data)};s.onerror=()=>{cleanup();reject(new Error("서버에 연결하지 못했습니다."));};s.src=API_URL+"?"+new URLSearchParams({...params,callback:cb}).toString();document.body.appendChild(s);});}
-function renderGallery(){const q=$("searchInput").value.trim().toLowerCase(),g=$("gradeFilter").value,t=$("themeFilter").value;const list=books.filter(b=>(!q||`${b.title} ${b.student} ${b.description} ${b.theme}`.toLowerCase().includes(q))&&(!g||String(b.grade)===g)&&(!t||b.theme===t));$("galleryGrid").innerHTML=list.length?list.map(b=>{const url=safeURL(b.url);return `<article class="photo-card" role="link" tabindex="0" data-url="${esc(url)}" aria-label="전자책 열기: ${esc(b.title)}"><div class="photo"><span>📖</span></div><div class="photo-body"><div class="meta">${esc(b.student || "꿈꾸는 친구")} · ${esc(b.theme)}</div><h3>${esc(b.title)}</h3><p>${esc(b.description||"나의 꿈과 진로 이야기를 담은 전자책입니다.")}</p><div class="open-hint">전자책 펼쳐 보기 ↗</div></div></article>`}).join(""):`<div class="empty">아직 전시 중인 작품이 없습니다. 새로운 꿈 이야기를 기다리고 있어요. 🌷</div>`;document.querySelectorAll(".photo-card").forEach(card=>{const open=()=>{if(card.dataset.url!=="#")window.open(card.dataset.url,"_blank","noopener");};card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}
-async function loadBooks(){try{const data=await jsonp({action:"list"});if(!data.ok)throw new Error(data.message||"작품 목록을 불러오지 못했습니다.");books=data.books||[];renderGallery();}catch(e){$("galleryGrid").innerHTML=`<div class="empty">${esc(e.message)}</div>`;}}
-THEMES.forEach(t=>{const o=document.createElement("option");o.value=t[0];o.textContent=t[0];$("themeFilter").appendChild(o);});
-["searchInput","gradeFilter","themeFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",renderGallery));
-$("clearBtn").onclick=()=>{$("searchInput").value="";$("gradeFilter").value="";$("themeFilter").value="";renderGallery();};
+
+const LEGACY_THEME_MAP = {
+  "인문": "인문/철학",
+  "사회과학": "사회복지",
+  "법·행정": "법/수사",
+  "자연과학": "과학/수학",
+  "공학·기술": "기계/자동차",
+  "정보·컴퓨터": "IT/SW",
+  "의학": "의료/바이오",
+  "보건": "의료/바이오",
+  "의료·보건": "의료/바이오",
+  "농생명": "환경/생태",
+  "생활과학": "음식",
+  "미술·디자인": "디자인",
+  "체육·스포츠": "스포츠",
+  "방송·콘텐츠": "방송/영화",
+  "서비스·관광": "여행",
+  "경영·금융": "금융/경제"
+};
+
+let books = [];
+let activeTab = "theme";
+let selectedTheme = "";
+let searchTimer = null;
+
+let localLikeCounts = {};
+let userLikedMap = {};
+try { localLikeCounts = JSON.parse(localStorage.getItem(LIKES_COUNT_KEY) || "{}"); } catch {}
+try { userLikedMap = JSON.parse(localStorage.getItem(LIKED_SET_KEY) || "{}"); } catch {}
+
+const $ = id => document.getElementById(id);
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function safeURL(v) {
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && /(^|\.)heyzine\.com$/i.test(u.hostname) ? u.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
+function normalizeTheme(t) {
+  const raw = String(t ?? "").trim();
+  if (!raw) return "진로탐색 중";
+  return LEGACY_THEME_MAP[raw] || raw;
+}
+
+function getBookKey(b) {
+  return String(b.id || b.url || `${b.grade}_${b.classNo}_${b.student}_${b.title}`);
+}
+
+function getLikeCount(b) {
+  const key = getBookKey(b);
+  const serverBase = Number(b.likes ?? b.likeCount ?? 0) || 0;
+  if (localLikeCounts[key] !== undefined) {
+    return Math.max(serverBase, localLikeCounts[key]);
+  }
+  return serverBase;
+}
+
+function isLikedByUser(b) {
+  return Boolean(userLikedMap[getBookKey(b)]);
+}
+
+function jsonp(params) {
+  return new Promise((resolve, reject) => {
+    if (!API_URL.startsWith("https://script.google.com/")) {
+      return reject(new Error("Apps Script URL 설정이 필요합니다."));
+    }
+    const cb = "cb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const s = document.createElement("script");
+    s.async = true;
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error("서버 응답 시간이 초과되었습니다."));
+    }, 12000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cb];
+      s.remove();
+    }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error("데이터 서버에 연결하지 못했습니다.")); };
+    s.src = API_URL + "?" + new URLSearchParams({ ...params, callback: cb }).toString();
+    document.head.appendChild(s);
+  });
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  $("tabTheme").classList.toggle("active", tab === "theme");
+  $("tabBest").classList.toggle("active", tab === "best");
+  $("chipContainer").style.display = tab === "theme" ? "grid" : "none";
+  $("bestBanner").style.display = tab === "best" ? "flex" : "none";
+  renderGallery();
+}
+
+function renderChips() {
+  const buttons = [
+    `<button type="button" class="chip-btn ${selectedTheme === "" ? "active" : ""}" data-val="">모든 진로분야</button>`,
+    ...THEMES.map(t => `<button type="button" class="chip-btn ${selectedTheme === t ? "active" : ""}" data-val="${esc(t)}">${esc(t)}</button>`)
+  ];
+  $("chipContainer").innerHTML = buttons.join("");
+}
+
+function updateStats() {
+  const activeThemes = new Set(books.map(b => normalizeTheme(b.theme)).filter(Boolean));
+  $("statThemes").textContent = activeThemes.size || THEMES.length;
+  $("statBooks").textContent = books.length;
+}
+
+function renderGallery() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const isBest = activeTab === "best";
+  const hasFilter = Boolean(q || (!isBest && selectedTheme));
+
+  $("clearBtn").style.display = hasFilter ? "inline-block" : "none";
+
+  if (isBest) {
+    $("listHeading").textContent = "베스트 작품관";
+  } else {
+    $("listHeading").textContent = selectedTheme || "전체 작품";
+  }
+
+  let list = books.filter(b => {
+    const normTheme = normalizeTheme(b.theme);
+    if (!isBest && selectedTheme && normTheme !== selectedTheme) return false;
+    if (q) {
+      const hay = `${b.title || ""} ${b.student || ""} ${b.description || ""} ${normTheme} ${b.theme || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (isBest) {
+    const likedOnly = list.filter(b => getLikeCount(b) > 0);
+    list = (likedOnly.length ? likedOnly : list).slice().sort((a, b) => getLikeCount(b) - getLikeCount(a));
+  }
+
+  $("listCount").textContent = `${list.length}권`;
+
+  if (!list.length) {
+    $("galleryGrid").innerHTML = `<div class="empty">${books.length ? "조건에 맞는 작품이 없습니다." : "아직 전시 중인 작품이 없습니다. 첫 번째 꿈 이야기를 등록해 보세요!"}</div>`;
+    return;
+  }
+
+  $("galleryGrid").innerHTML = list.map((b, idx) => {
+    const key = getBookKey(b);
+    const url = safeURL(b.url);
+    const student = esc(b.student || "꿈꾸는 학생");
+    const gradePart = b.grade ? `${esc(b.grade)}학년` : "";
+    const classPart = b.classNo ? `${esc(b.classNo)}반` : "";
+    const groupMeta = [gradePart, classPart].filter(Boolean).join(" ");
+    const coverMeta = groupMeta ? `${groupMeta} · ${student}` : student;
+    const theme = esc(normalizeTheme(b.theme));
+    const title = esc(b.title || "제목 없는 꿈 이야기");
+    const desc = esc(b.description || `${theme} 분야의 진로 이야기`);
+    const likes = getLikeCount(b);
+    const liked = isLikedByUser(b);
+    const rankBadge = (isBest && likes > 0) ? `<span class="rank-badge">BEST ${idx + 1}</span>` : "";
+
+    return `
+      <article class="book-card" data-tone="${idx % 5}" data-url="${esc(url)}" data-key="${esc(key)}" role="link" tabindex="0" aria-label="전자책 보기: ${title}">
+        <div class="book-cover">
+          <div>
+            <div class="cover-top">
+              <span class="cover-eyebrow">MY CAREER BOOK</span>
+              ${rankBadge}
+            </div>
+            <h3 class="cover-title">${title}</h3>
+          </div>
+          <div class="cover-foot">
+            <span>${coverMeta}</span>
+            <span class="cover-year">2026</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-top">
+            <span class="theme-badge">${theme}</span>
+          </div>
+          <h4 class="card-title">${title}</h4>
+          <div class="author-line"><strong>${student}</strong>${groupMeta ? `<span>${groupMeta}</span>` : ""}</div>
+          <p class="desc-line">작품소개 · ${desc}</p>
+          <div class="card-actions">
+            <div class="view-btn"><span>전자책 보기</span><span>↗</span></div>
+            <button type="button" class="like-btn ${liked ? "liked" : ""}" data-like-key="${esc(key)}" aria-label="좋아요 ${likes}개">
+              <span class="like-icon">${liked ? "♥" : "♡"}</span>
+              <span class="like-num">${likes}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function toggleLike(key, btnEl) {
+  const book = books.find(b => getBookKey(b) === key);
+  if (!book) return;
+
+  const currentlyLiked = Boolean(userLikedMap[key]);
+  const currentCount = getLikeCount(book);
+  const nextLiked = !currentlyLiked;
+  const nextCount = Math.max(0, currentCount + (nextLiked ? 1 : -1));
+
+  userLikedMap[key] = nextLiked;
+  localLikeCounts[key] = nextCount;
+
+  try {
+    localStorage.setItem(LIKED_SET_KEY, JSON.stringify(userLikedMap));
+    localStorage.setItem(LIKES_COUNT_KEY, JSON.stringify(localLikeCounts));
+  } catch {}
+
+  if (activeTab === "best") {
+    renderGallery();
+  } else if (btnEl) {
+    btnEl.classList.toggle("liked", nextLiked);
+    btnEl.setAttribute("aria-label", `좋아요 ${nextCount}개`);
+    btnEl.querySelector(".like-icon").textContent = nextLiked ? "♥" : "♡";
+    btnEl.querySelector(".like-num").textContent = nextCount;
+  }
+
+  jsonp({ action: "like", url: book.url || "", id: book.id || "", delta: nextLiked ? 1 : -1 }).catch(() => {});
+}
+
+async function loadBooks() {
+  try {
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        books = parsed;
+        updateStats();
+        renderGallery();
+      }
+    }
+  } catch {}
+
+  try {
+    const data = await jsonp({ action: "list" });
+    if (!data.ok) throw new Error(data.message || "작품 목록을 불러오지 못했습니다.");
+    const freshBooks = data.books || [];
+    const freshStr = JSON.stringify(freshBooks);
+
+    if (freshStr !== JSON.stringify(books)) {
+      books = freshBooks;
+      try { localStorage.setItem(CACHE_KEY, freshStr); } catch {}
+      updateStats();
+      renderGallery();
+    } else if (!books.length) {
+      updateStats();
+      renderGallery();
+    }
+  } catch (e) {
+    if (!books.length) {
+      $("galleryGrid").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+    }
+  }
+}
+
+$("chipContainer").addEventListener("click", e => {
+  const btn = e.target.closest(".chip-btn");
+  if (!btn) return;
+  selectedTheme = btn.dataset.val;
+  renderChips();
+  renderGallery();
+});
+
+$("galleryGrid").addEventListener("click", e => {
+  const likeBtn = e.target.closest(".like-btn");
+  if (likeBtn) {
+    e.stopPropagation();
+    toggleLike(likeBtn.dataset.likeKey, likeBtn);
+    return;
+  }
+
+  const card = e.target.closest(".book-card");
+  if (card && card.dataset.url && card.dataset.url !== "#") {
+    window.open(card.dataset.url, "_blank", "noopener");
+  }
+});
+
+$("galleryGrid").addEventListener("keydown", e => {
+  if (e.target.closest(".like-btn")) return;
+  if (e.key === "Enter" || e.key === " ") {
+    const card = e.target.closest(".book-card");
+    if (card && card.dataset.url && card.dataset.url !== "#") {
+      e.preventDefault();
+      window.open(card.dataset.url, "_blank", "noopener");
+    }
+  }
+});
+
+$("searchInput").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(renderGallery, 100);
+});
+
+$("clearBtn").addEventListener("click", () => {
+  $("searchInput").value = "";
+  selectedTheme = "";
+  renderChips();
+  renderGallery();
+});
+
+renderChips();
 loadBooks();
 </script>
-</body></html>
+</body>
+</html>
