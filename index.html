@@ -265,7 +265,7 @@ button,input,select{font:inherit}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
-/* 하단 액션 영역: 전자책 보기 + 좋아요 버튼 */
+/* 하단 액션 영역: 전자책 보기 + 좋아요 토글 버튼 */
 .card-actions{
   margin-top:auto;
   display:flex;align-items:center;gap:7px;
@@ -289,10 +289,9 @@ button,input,select{font:inherit}
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   cursor:pointer;transition:all .15s;flex:none;
 }
-.like-btn:hover:not(.liked){border-color:#f2b6c6;background:#fff7f9;color:var(--rose)}
+.like-btn:hover{border-color:#f2b6c6;background:#fff7f9;color:var(--rose)}
 .like-btn.liked{
   border-color:#f4bac9;background:var(--rose-soft);color:var(--rose);
-  cursor:default;
 }
 .like-icon{font-size:.86rem;line-height:1}
 
@@ -405,7 +404,7 @@ footer{
 
     <div class="chip-grid" id="chipContainer"></div>
     <div class="best-banner" id="bestBanner" style="display:none">
-      <span><b>♥ 좋아요</b> 누계가 많은 순서대로 전시되는 베스트 작품관입니다. (작품당 1인 1회 응원 가능)</span>
+      <span><b>♥ 좋아요</b> 누계가 많은 순서대로 전시되는 베스트 작품관입니다. (한 번 더 누르면 좋아요 취소 가능)</span>
     </div>
   </section>
 
@@ -444,9 +443,8 @@ footer{
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyCm6Bk-_kd2SKlDL_xcuBqEU7B-klcqjsEWz0CfurZp3e2LDCJApMVWLZ_7M7jJ51z/exec";
-const CACHE_KEY = "dream_books_cache_v6";
-const LIKES_COUNT_KEY = "dream_likes_total_v2";
-const LIKED_SET_KEY = "dream_liked_once_v2";
+const CACHE_KEY = "dream_books_cache_v7";
+const LIKED_SET_KEY = "dream_liked_once_v3";
 const VOTER_ID_KEY = "dream_voter_uid_v1";
 
 const THEMES = [
@@ -480,14 +478,11 @@ let activeTab = "theme";
 let selectedTheme = "";
 let searchTimer = null;
 let toastTimer = null;
-const pendingLikes = new Set(); // 연타 방지 잠금
+const pendingLikes = new Set();
 
-let localLikeTotals = {};
 let userLikedMap = {};
-try { localLikeTotals = JSON.parse(localStorage.getItem(LIKES_COUNT_KEY) || "{}"); } catch {}
 try { userLikedMap = JSON.parse(localStorage.getItem(LIKED_SET_KEY) || "{}"); } catch {}
 
-// 1인 1회 식별용 기기 고유 ID 생성/유지
 function getVoterId() {
   try {
     let uid = localStorage.getItem(VOTER_ID_KEY);
@@ -508,7 +503,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
 function esc(v) {
@@ -531,15 +526,11 @@ function normalizeTheme(t) {
 }
 
 function getBookKey(b) {
-  return String(b.url || b.id || `${b.grade}_${b.classNo}_${b.student}_${b.title}`).trim();
+  return String(b.url || `${b.grade}_${b.classNo}_${b.student}_${b.title}`).trim().replace(/\/+$/, "");
 }
 
-// 서버 누계와 로컬 최신 누계 중 더 최신(큰) 값을 표시
 function getLikeCount(b) {
-  const key = getBookKey(b);
-  const serverCount = Number(b.likes ?? b.likeCount ?? 0) || 0;
-  const cachedCount = Number(localLikeTotals[key] ?? 0) || 0;
-  return Math.max(serverCount, cachedCount);
+  return Math.max(0, Number(b.likes ?? b.likeCount ?? 0) || 0);
 }
 
 function isLikedByUser(b) {
@@ -627,12 +618,7 @@ function renderGallery() {
   const hasFilter = Boolean(q || (!isBest && selectedTheme));
 
   $("clearBtn").style.display = hasFilter ? "inline-block" : "none";
-
-  if (isBest) {
-    $("listHeading").textContent = "베스트 작품관";
-  } else {
-    $("listHeading").textContent = selectedTheme || "전체 작품";
-  }
+  $("listHeading").textContent = isBest ? "베스트 작품관" : (selectedTheme || "전체 작품");
 
   let list = books.filter(b => {
     const normTheme = normalizeTheme(b.theme);
@@ -695,7 +681,7 @@ function renderGallery() {
           <p class="desc-line">작품소개 · ${desc}</p>
           <div class="card-actions">
             <div class="view-btn"><span>전자책 보기</span><span>↗</span></div>
-            <button type="button" class="like-btn ${liked ? "liked" : ""}" data-like-key="${esc(key)}" aria-pressed="${liked}" title="${liked ? "이미 응원한 작품입니다" : "이 작품 응원하기 (1회 가능)"}">
+            <button type="button" class="like-btn ${liked ? "liked" : ""}" data-like-key="${esc(key)}" aria-pressed="${liked}" title="${liked ? "한 번 더 누르면 좋아요 취소" : "좋아요 누르기"}">
               <span class="like-icon">${liked ? "♥" : "♡"}</span>
               <span class="like-num">${likes}</span>
             </button>
@@ -706,62 +692,75 @@ function renderGallery() {
   }).join("");
 }
 
-// 1인 1회 좋아요 누적 처리 (중복 클릭 완벽 차단)
+// 좋아요 누르기 및 취소 토글
 async function handleLike(key, btnEl) {
-  // 이미 좋아요를 누른 사용자이거나 요청 진행 중이면 차단
-  if (userLikedMap[key] || pendingLikes.has(key)) {
-    showToast("이미 좋아요로 응원한 작품입니다 ♥");
-    return;
-  }
-
+  if (pendingLikes.has(key)) return;
   const book = books.find(b => getBookKey(b) === key);
   if (!book) return;
 
   pendingLikes.add(key);
-  userLikedMap[key] = true;
 
-  const optimisticCount = getLikeCount(book) + 1;
-  book.likes = optimisticCount;
-  localLikeTotals[key] = optimisticCount;
+  const prevLiked = Boolean(userLikedMap[key]);
+  const prevCount = getLikeCount(book);
+  const nextLiked = !prevLiked;
+  const nextCount = Math.max(0, prevCount + (nextLiked ? 1 : -1));
 
-  try {
-    localStorage.setItem(LIKED_SET_KEY, JSON.stringify(userLikedMap));
-    localStorage.setItem(LIKES_COUNT_KEY, JSON.stringify(localLikeTotals));
-  } catch {}
+  // 낙관적 UI 반영
+  userLikedMap[key] = nextLiked;
+  book.likes = nextCount;
+  try { localStorage.setItem(LIKED_SET_KEY, JSON.stringify(userLikedMap)); } catch {}
 
   if (activeTab === "best") {
     renderGallery();
   } else if (btnEl) {
-    btnEl.classList.add("liked");
-    btnEl.setAttribute("aria-pressed", "true");
-    btnEl.title = "이미 응원한 작품입니다";
-    btnEl.querySelector(".like-icon").textContent = "♥";
-    btnEl.querySelector(".like-num").textContent = optimisticCount;
+    btnEl.classList.toggle("liked", nextLiked);
+    btnEl.setAttribute("aria-pressed", String(nextLiked));
+    btnEl.title = nextLiked ? "한 번 더 누르면 좋아요 취소" : "좋아요 누르기";
+    btnEl.querySelector(".like-icon").textContent = nextLiked ? "♥" : "♡";
+    btnEl.querySelector(".like-num").textContent = nextCount;
   }
-  showToast("이 작품에 따뜻한 응원을 보냈어요! ♥");
 
-  // 서버에 누계 반영 및 최신 합산 값 동기화
   try {
     const res = await requestAPI({
       action: "like",
       url: book.url || key,
       voterId: getVoterId()
     });
+
     if (res && res.ok && typeof res.likes === "number") {
-      book.likes = res.likes;
-      localLikeTotals[key] = res.likes;
+      // 서버가 반환한 정확한 누계 및 상태와 동기화
+      const serverLiked = typeof res.liked === "boolean" ? res.liked : nextLiked;
+      book.likes = Math.max(0, res.likes);
+      userLikedMap[key] = serverLiked;
       try {
-        localStorage.setItem(LIKES_COUNT_KEY, JSON.stringify(localLikeTotals));
+        localStorage.setItem(LIKED_SET_KEY, JSON.stringify(userLikedMap));
         localStorage.setItem(CACHE_KEY, JSON.stringify(books));
       } catch {}
 
       if (activeTab === "best") {
         renderGallery();
-      } else if (btnEl) {
-        btnEl.querySelector(".like-num").textContent = res.likes;
+      } else {
+        const currentBtn = document.querySelector(`.like-btn[data-like-key="${CSS.escape(key)}"]`);
+        if (currentBtn) {
+          currentBtn.classList.toggle("liked", serverLiked);
+          currentBtn.setAttribute("aria-pressed", String(serverLiked));
+          currentBtn.title = serverLiked ? "한 번 더 누르면 좋아요 취소" : "좋아요 누르기";
+          currentBtn.querySelector(".like-icon").textContent = serverLiked ? "♥" : "♡";
+          currentBtn.querySelector(".like-num").textContent = book.likes;
+        }
       }
+      showToast(serverLiked ? "좋아요가 반영되었습니다 ♥" : "좋아요가 취소되었습니다");
+    } else {
+      throw new Error(res && res.message ? res.message : "서버 반영 실패");
     }
-  } catch {} finally {
+  } catch (err) {
+    // 서버 오류 시 이전 상태로 롤백
+    userLikedMap[key] = prevLiked;
+    book.likes = prevCount;
+    try { localStorage.setItem(LIKED_SET_KEY, JSON.stringify(userLikedMap)); } catch {}
+    renderGallery();
+    showToast("서버 연결이 원활하지 않아 반영되지 않았습니다.");
+  } finally {
     pendingLikes.delete(key);
   }
 }
@@ -783,16 +782,6 @@ async function loadBooks() {
     const data = await requestAPI({ action: "list" });
     if (!data.ok) throw new Error(data.message || "작품 목록을 불러오지 못했습니다.");
     const freshBooks = data.books || [];
-
-    // 서버에서 내려온 최신 누계 반영
-    freshBooks.forEach(b => {
-      const k = getBookKey(b);
-      const srv = Number(b.likes ?? b.likeCount ?? 0) || 0;
-      if (srv >= (localLikeTotals[k] || 0)) {
-        localLikeTotals[k] = srv;
-      }
-    });
-    try { localStorage.setItem(LIKES_COUNT_KEY, JSON.stringify(localLikeTotals)); } catch {}
 
     books = freshBooks;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(freshBooks)); } catch {}
