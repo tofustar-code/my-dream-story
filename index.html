@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7f5">
+<title>나의 꿈이야기</title>
+<style>
+:root{--ink:#393747;--muted:#777487;--pink:#e58da5;--line:#f0e8e8;--shadow:0 12px 35px rgba(88,65,80,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdfc;color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.6}a{color:inherit}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+.hero{padding:60px 0 48px;text-align:center;background:linear-gradient(130deg,#fff0f3,#fff9f0 55%,#f0f2ff);position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.55}.hero:before{width:240px;height:240px;background:#f8dce5;right:-80px;top:-110px}.hero:after{width:170px;height:170px;background:#dff0e7;left:-65px;bottom:-90px}.hero .wrap{position:relative;z-index:1}
+.eyebrow,.pill{display:inline-block;border-radius:99px;padding:6px 13px;background:#fff0f3;color:#b65f7a;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.2;letter-spacing:-.055em;margin:18px 0 10px}.subtitle{color:#706b7b;margin:0;font-size:clamp(1rem,2vw,1.18rem)}.hero-tags{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}.hero-tags span{background:#ffffffc9;border:1px solid white;border-radius:12px;padding:8px 12px;font-size:.86rem;color:#716b7b}
+nav{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;white-space:nowrap}.brand b{color:var(--pink)}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{text-decoration:none;padding:8px 12px;border-radius:10px;color:#696476;font-size:.9rem;font-weight:700}.links a:hover{background:#fff0f3}
+main{padding:38px 0 70px}section{scroll-margin-top:82px;margin-bottom:44px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.head h2{font-size:1.65rem;letter-spacing:-.04em;margin:7px 0 0}.head p{color:var(--muted);font-size:.92rem;margin:3px 0 0}
+.toolbar{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:9px;margin-bottom:17px}.field{width:100%;border:1px solid #e9e3e7;border-radius:12px;padding:11px 13px;background:white;color:var(--ink);outline:none}.field:focus{border-color:#e59caf;box-shadow:0 0 0 3px #fce9ee}.btn{display:inline-flex;justify-content:center;align-items:center;padding:11px 16px;border:0;border-radius:12px;background:#f7e4e9;color:#9e536b;font-weight:800;text-decoration:none;cursor:pointer}.btn.primary{background:#dc829a;color:white}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.photo-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 25px rgba(88,65,80,.06);cursor:pointer;transition:transform .18s,box-shadow .18s}.photo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.photo{height:190px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#ffe8ed,#f2edff);font-size:3.1rem}.photo-card:nth-child(4n+2) .photo{background:linear-gradient(135deg,#e5f4ed,#fdf4df)}.photo-card:nth-child(4n+3) .photo{background:linear-gradient(135deg,#e9efff,#fce8f0)}.photo-card:nth-child(4n) .photo{background:linear-gradient(135deg,#fff0db,#f7e9ff)}.photo:after{content:"";position:absolute;inset:12px;border:1px solid #ffffffa8;border-radius:12px;pointer-events:none}.photo-body{padding:14px 15px 16px}.meta{font-size:.77rem;color:#a16b7d;font-weight:800}.photo-body h3{font-size:1.03rem;margin:5px 0}.photo-body p{font-size:.84rem;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.open-hint{margin-top:12px;color:#b76580;font-weight:800;font-size:.82rem}.empty{grid-column:1/-1;text-align:center;padding:42px 14px;background:#faf9fb;border-radius:16px;color:var(--muted)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 25px;border-radius:21px;background:linear-gradient(110deg,#fff0f3,#f4f0ff)}.cta h3{margin:0 0 5px}.cta p{margin:0;color:#777184;font-size:.9rem}
+footer{background:#393747;color:white;text-align:center;padding:27px 0;font-size:.85rem}footer span{color:#f5b5c4}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.nav{align-items:flex-start;flex-direction:column;padding:11px 0}.links a{padding:6px 8px}.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:150px}.toolbar{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}.photo{height:190px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">OUR DREAMS · OUR STORIES</span>
+<h1>나의 꿈이야기</h1>
+<p class="subtitle">서로 다른 꿈, 함께 펼치는 우리들의 꿈 이야기를 만나 보세요.</p>
+<div class="hero-tags"><span>🌱 나를 알아가는 시간</span><span>📷 친구들의 꿈을 만나는 공간</span><span>✨ 함께 성장하는 우리</span></div>
+</div></header>
+<nav><div class="wrap nav"><div class="brand">나의 <b>꿈이야기</b></div><div class="links"><a href="#gallery">포토갤러리</a><a href="register.html">작품 등록</a></div></div></nav>
+<main class="wrap">
+<section id="gallery">
+<div class="head"><div><span class="pill">DREAM PHOTO GALLERY</span><h2>우리들의 꿈 포토갤러리</h2><p>작품 사진을 클릭하면 해당 전자책을 펼쳐 볼 수 있어요.</p></div></div>
+<div class="toolbar">
+<input class="field" id="searchInput" type="search" placeholder="작품 제목 또는 소개 검색">
+<select class="field" id="gradeFilter"><option value="">전체 학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
+<select class="field" id="themeFilter"><option value="">전체 진로 분야</option></select>
+<button class="btn" id="clearBtn">필터 초기화</button>
+</div>
+<div class="gallery" id="galleryGrid"><div class="empty">작품을 불러오는 중입니다…</div></div>
+</section>
+<section><div class="cta"><div><span class="pill">SHARE YOUR DREAM</span><h3>나의 꿈 이야기를 함께 나눠요!</h3><p>나만의 전자책을 만들었다면 작품 등록 페이지에서 소개해 주세요.</p></div><a class="btn primary" href="register.html">작품 등록하러 가기 ↗</a></div></section>
+</main>
+<footer><div class="wrap">서로 다른 꿈, 함께 펼치는 우리들의 이야기 <span>♥</span><br>나의 꿈이야기</div></footer>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyCm6Bk-_kd2SKlDL_xcuBqEU7B-klcqjsEWz0CfurZp3e2LDCJApMVWLZ_7M7jJ51z/exec";
+const THEMES=[
+["인문","📖","언어·문학·역사·철학"],["사회과학","🌏","사회·심리·정치·경제"],["법·행정","⚖️","법률·공공·행정"],["교육","🎓","교사·교육·상담"],
+["자연과학","🔬","물리·화학·생명·지구과학"],["공학·기술","⚙️","기계·전기·건축·로봇"],["정보·컴퓨터","💻","소프트웨어·AI·데이터"],["의학","🩺","의료·의학 연구"],
+["보건","🩹","간호·보건·건강"],["농생명","🌾","농업·동물·식물·환경"],["생활과학","🍀","식품·의류·생활"],["음악","🎵","연주·작곡·음향"],
+["미술·디자인","🎨","회화·웹툰·패션·제품"],["체육·스포츠","⚽","운동·스포츠·건강"],["방송·콘텐츠","🎬","영상·미디어·엔터테인먼트"],["서비스·관광","✈️","여행·호텔·외식·항공"],
+["경영·금융","📈","창업·마케팅·회계"],["진로탐색 중","🌱","관심 분야를 찾아가는 중"]
+];
+let books=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeURL(v){try{const u=new URL(v);return u.protocol==="https:"&&/heyzine\.com$/i.test(u.hostname.replace(/^www\./,""))?u.href:"#"}catch{return "#"}}
+function jsonp(params){return new Promise((resolve,reject)=>{if(!API_URL.startsWith("https://script.google.com/"))return reject(new Error("홈페이지 관리자가 Apps Script URL을 설정해야 합니다."));let cb="cb_"+Date.now()+"_"+Math.floor(Math.random()*10000),s=document.createElement("script"),timer=setTimeout(()=>{cleanup();reject(new Error("서버 응답 시간이 초과되었습니다."));},15000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove();}window[cb]=data=>{cleanup();resolve(data)};s.onerror=()=>{cleanup();reject(new Error("서버에 연결하지 못했습니다."));};s.src=API_URL+"?"+new URLSearchParams({...params,callback:cb}).toString();document.body.appendChild(s);});}
+function renderGallery(){const q=$("searchInput").value.trim().toLowerCase(),g=$("gradeFilter").value,t=$("themeFilter").value;const list=books.filter(b=>(!q||`${b.title} ${b.student} ${b.description} ${b.theme}`.toLowerCase().includes(q))&&(!g||String(b.grade)===g)&&(!t||b.theme===t));$("galleryGrid").innerHTML=list.length?list.map(b=>{const url=safeURL(b.url);return `<article class="photo-card" role="link" tabindex="0" data-url="${esc(url)}" aria-label="전자책 열기: ${esc(b.title)}"><div class="photo"><span>📖</span></div><div class="photo-body"><div class="meta">${b.grade}학년 ${b.classNo}반 · ${esc(b.theme)}</div><h3>${esc(b.title)}</h3><p>${esc(b.description||"나의 꿈과 진로 이야기를 담은 전자책입니다.")}</p><div class="open-hint">전자책 펼쳐 보기 ↗</div></div></article>`}).join(""):`<div class="empty">아직 전시 중인 작품이 없습니다. 새로운 꿈 이야기를 기다리고 있어요. 🌷</div>`;document.querySelectorAll(".photo-card").forEach(card=>{const open=()=>{if(card.dataset.url!=="#")window.open(card.dataset.url,"_blank","noopener");};card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}
+async function loadBooks(){try{const data=await jsonp({action:"list"});if(!data.ok)throw new Error(data.message||"작품 목록을 불러오지 못했습니다.");books=data.books||[];renderGallery();}catch(e){$("galleryGrid").innerHTML=`<div class="empty">${esc(e.message)}</div>`;}}
+THEMES.forEach(t=>{const o=document.createElement("option");o.value=t[0];o.textContent=t[0];$("themeFilter").appendChild(o);});
+["searchInput","gradeFilter","themeFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",renderGallery));
+$("clearBtn").onclick=()=>{$("searchInput").value="";$("gradeFilter").value="";$("themeFilter").value="";renderGallery();};
+loadBooks();
+</script>
+</body></html>
